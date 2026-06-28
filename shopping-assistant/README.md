@@ -13,9 +13,9 @@ The agent registers a custom python tool `redeem_discount_code` defined in [app/
 
 ### 2. Custom Security Controls (Paved Roads)
 
-*   **TDD Planning Gate**: Enforces structured implementation phases. Every development cycle requires an implementation plan mapping security boundaries and regression assertions (defined in [.agents/CONTEXT.md](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.agents/CONTEXT.md)).
-*   **Shell Command Validation Hook**: A `PreToolUse` hook ([.agents/hooks.json](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.agents/hooks.json)) intercepts system tool execution calls and delegates them to [.agents/scripts/validate_tool_call.py](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.agents/scripts/validate_tool_call.py) to block destructive patterns like `rm -rf`.
-*   **Pre-Commit Secrets Scanning**: Integrates a native pre-commit scan ([.pre-commit-config.yaml](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.pre-commit-config.yaml)) powered by a local rules scanner ([.semgrep/rules.yaml](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.semgrep/rules.yaml)) to block commits containing hardcoded Google/Gemini API keys.
+*   **TDD Planning Gate**: Enforces structured implementation phases. Every development cycle requires an implementation plan mapping security boundaries and regression assertions (defined in [.agents/CONTEXT.md]
+*   **Shell Command Validation Hook**: A `PreToolUse` hook ([.agents/hooks.json] intercepts system tool execution calls and delegates them to [.agents/scripts/validate_tool_call.py] to block destructive patterns like `rm -rf`.
+*   **Pre-Commit Secrets Scanning**: Integrates a native pre-commit scan ([.pre-commit-config.yaml] powered by a local rules scanner ([.semgrep/rules.yaml] to block commits containing hardcoded Google/Gemini API keys.
 
 ---
 
