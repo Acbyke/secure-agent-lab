@@ -7,7 +7,7 @@ A secure, autonomous ReAct agent designed to act as a shopping assistant. This p
 ## 🚀 Key Features & Capabilities
 
 ### 1. Business Logic: Single-Use Discount Redemption
-The agent registers a custom python tool `redeem_discount_code` defined in [app/tools.py](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/app/tools.py):
+The agent registers a custom python tool `redeem_discount_code` defined in [app/tools.py](./app/tools.py):
 *   **Targeted Validation**: Restricts coupon redemption to a set of registered user IDs (`user-123`, `user-456`, `user-789`, `customer-1`).
 *   **Single-Use Enforcement**: Remembers redeemed codes in an in-memory set and rejects subsequent redemption requests for the same code.
 
