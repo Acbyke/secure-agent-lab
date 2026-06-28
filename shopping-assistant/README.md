@@ -1,86 +1,89 @@
-# shopping-assistant
+# Shopping Assistant ReAct Agent
 
-Simple ReAct agent
-Agent generated with `agents-cli` version `0.5.1`
+A secure, autonomous ReAct agent designed to act as a shopping assistant. This project demonstrates advanced agent orchestration using the **Google Agent Development Kit (ADK)**, coupled with secure paved roads, custom hook validation, and pre-commit security gates.
 
-## Project Structure
+---
+
+## 🚀 Key Features & Capabilities
+
+### 1. Business Logic: Single-Use Discount Redemption
+The agent registers a custom python tool `redeem_discount_code` defined in [app/tools.py](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/app/tools.py):
+*   **Targeted Validation**: Restricts coupon redemption to a set of registered user IDs (`user-123`, `user-456`, `user-789`, `customer-1`).
+*   **Single-Use Enforcement**: Remembers redeemed codes in an in-memory set and rejects subsequent redemption requests for the same code.
+
+### 2. Custom Security Controls (Paved Roads)
+
+*   **TDD Planning Gate**: Enforces structured implementation phases. Every development cycle requires an implementation plan mapping security boundaries and regression assertions (defined in [.agents/CONTEXT.md](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.agents/CONTEXT.md)).
+*   **Shell Command Validation Hook**: A `PreToolUse` hook ([.agents/hooks.json](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.agents/hooks.json)) intercepts system tool execution calls and delegates them to [.agents/scripts/validate_tool_call.py](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.agents/scripts/validate_tool_call.py) to block destructive patterns like `rm -rf`.
+*   **Pre-Commit Secrets Scanning**: Integrates a native pre-commit scan ([.pre-commit-config.yaml](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.pre-commit-config.yaml)) powered by a local rules scanner ([.semgrep/rules.yaml](file:///C:/Users/Omistaja/secure-agent-lab/shopping-assistant/.semgrep/rules.yaml)) to block commits containing hardcoded Google/Gemini API keys.
+
+---
+
+## 📂 Project Structure
 
 ```
 shopping-assistant/
-├── app/         # Core agent code
-│   ├── agent.py               # Main agent logic
-│   └── app_utils/             # App utilities and helpers
-├── tests/                     # Unit, integration, and load tests
-├── GEMINI.md                  # AI-assisted development guide
-└── pyproject.toml             # Project dependencies
+├── .agents/
+│   ├── CONTEXT.md                  # Development context and TDD planning guidelines
+│   ├── hooks.json                  # PreToolUse command intercept configurations
+│   └── scripts/
+│       ├── validate_tool_call.py   # Shell command safety inspection script
+│       └── semgrep_shim.py         # Native Windows/Unix secrets scanner shim
+├── .semgrep/
+│   └── rules.yaml                  # Custom Regex security rules for secret scanning
+├── app/
+│   ├── agent.py                    # CustomGemini client loading configuration
+│   ├── tools.py                    # Discount redemption business logic
+│   └── fast_api_app.py             # Local development server endpoints
+├── tests/
+│   ├── test_agent.py               # Mocked security and business logic test suite
+│   └── unit/
+│       └── test_discount_tool.py   # Tool-level unit tests
+├── threat_model.md                 # STRIDE threat modeling assessment report
+├── .pre-commit-config.yaml         # Formatting and security scan git hook settings
+└── pyproject.toml                  # Project packaging and dependency rules
 ```
 
-> 💡 **Tip:** Use [Gemini CLI](https://github.com/google-gemini/gemini-cli) for AI-assisted development - project context is pre-configured in `GEMINI.md`.
+---
 
-## Requirements
+## 🛠️ Getting Started
 
-Before you begin, ensure you have:
-- **uv**: Python package manager (used for all dependency management in this project) - [Install](https://docs.astral.sh/uv/getting-started/installation/) ([add packages](https://docs.astral.sh/uv/concepts/dependencies/) with `uv add <package>`)
-- **agents-cli**: Agents CLI - Install with `uv tool install google-agents-cli`
-- **Google Cloud SDK**: For GCP services - [Install](https://cloud.google.com/sdk/docs/install)
+### 1. Requirements
+*   **uv**: Fast Python packaging manager - [Install uv](https://docs.astral.sh/uv/getting-started/installation/)
+*   **agents-cli**: Google Agent CLI - Install with `uv tool install google-agents-cli`
 
-
-## Quick Start
-
-Install `agents-cli` and its skills if not already installed:
-
+### 2. Install Dependencies
+Run `uv sync` from the `shopping-assistant` directory to set up the virtualenv:
 ```bash
-uvx google-agents-cli setup
+uv sync
 ```
 
-Install required packages:
-
+### 3. Configure API Key
+The agent retrieves its key dynamically from the environment. Export your key before running:
 ```bash
-agents-cli install
+export GEMINI_API_KEY="your-api-key-here"
+export GOOGLE_GENAI_USE_ENTERPRISE=FALSE
 ```
 
-Test the agent with a local web server:
+---
 
+## 🧪 Testing & Execution
+
+### Run the Test Suite
+The integration and unit tests cover validation, registration verification, single-use check constraints, and mock agent response tests:
+```bash
+uv run pytest tests/test_agent.py
+```
+
+### Run the Local Playground
+Interact with the agent directly in your browser:
 ```bash
 agents-cli playground
 ```
 
-You can also use features from the [ADK](https://adk.dev/) CLI with `uv run adk`.
-
-## Commands
-
-| Command              | Description                                                                                 |
-| -------------------- | ------------------------------------------------------------------------------------------- |
-| `agents-cli install` | Install dependencies using uv                                                         |
-| `agents-cli playground` | Launch local development environment                                                  |
-| `agents-cli lint`    | Run code quality checks                                                               |
-| `agents-cli eval`    | Evaluate agent behavior (generate, grade, analyze, and more — see `agents-cli eval --help`) |
-| `uv run pytest tests/unit tests/integration` | Run unit and integration tests                                                        |
-
-## 🛠️ Project Management
-
-| Command | What It Does |
-|---------|--------------|
-| `agents-cli scaffold enhance` | Add CI/CD pipelines and Terraform infrastructure |
-| `agents-cli infra cicd` | One-command setup of entire CI/CD pipeline + infrastructure |
-| `agents-cli scaffold upgrade` | Auto-upgrade to latest version while preserving customizations |
-
----
-
-## Development
-
-Edit your agent logic in `app/agent.py` and test with `agents-cli playground` - it auto-reloads on save.
-
-## Deployment
-
+### Try Staging and Committing Changes
+The pre-commit hooks will automatically sanitize formatting and verify no hardcoded secrets exist:
 ```bash
-gcloud config set project <your-project-id>
-agents-cli deploy
+git add .
+uv run git commit -m "your commit message"
 ```
-
-To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
-To set up your production infrastructure, run `agents-cli infra cicd`.
-
-## Observability
-
-Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.
