@@ -1,0 +1,18 @@
+repos:
+  - repo: local
+    hooks:
+      - id: end-of-file-fixer
+        name: Fix End of Files
+        entry: end-of-file-fixer
+        language: system
+        types: [text]
+      - id: trailing-whitespace
+        name: Trim Trailing Whitespace
+        entry: trailing-whitespace-fixer
+        language: system
+        types: [text]
+      - id: semgrep-local
+        name: Semgrep Local Security Scan
+        entry: python shopping-assistant/.agents/scripts/semgrep_shim.py
+        language: system
+        types: [python]
